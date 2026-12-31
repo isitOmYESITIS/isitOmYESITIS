@@ -14,6 +14,7 @@ import html
 import json
 import math
 import os
+import re
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -100,6 +101,8 @@ def load_cache() -> dict[str, Any]:
             },
             "public_repos": 42,
             "followers": 8,
+            "contributions_total": 318,
+            "contributions_days": {},
         },
     }
 
@@ -167,8 +170,118 @@ def fetch_leetcode(fallback: dict[str, Any]) -> dict[str, Any]:
         return fallback
 
 
+def fetch_github_contributions(fallback_total: int, fallback_days: dict[str, int]) -> tuple[int, dict[str, int]]:
+    """Fetch public (plus anonymized private if enabled) GitHub contributions straight from GitHub HTML."""
+    url = f"https://github.com/users/{PRIMARY_USER}/contributions"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; isitOmYESITIS-profile/1.0)"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            page = resp.read().decode("utf-8", errors="replace")
+
+        # Map element id -> exact count from <tool-tip>
+        id_counts: dict[str, int] = {}
+        for m in re.finditer(r'<tool-tip[^>]*for="(contribution-day-component-\d+-\d+)"[^>]*>([^<]+)</tool-tip>', page):
+            el_id, text = m.group(1), m.group(2).strip()
+            cm = re.match(r"([\d,]+)\s+contribution", text)
+            if cm:
+                id_counts[el_id] = int(cm.group(1).replace(",", ""))
+            else:
+                id_counts[el_id] = 0
+
+        # Map date -> count (using data-level fallback if tooltip text changes)
+        days: dict[str, int] = {}
+        for m in re.finditer(
+            r'<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-\d+-\d+)"[^>]*data-level="(\d+)"',
+            page,
+        ):
+            d_str, el_id, level = m.group(1), m.group(2), int(m.group(3))
+            cnt = id_counts.get(el_id, 1 if level > 0 else 0)
+            if cnt == 0 and level > 0:
+                cnt = 1
+            days[d_str] = cnt
+
+        if not days:
+            return fallback_total, fallback_days
+
+        total_m = re.search(r'id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contribution', page, re.S)
+        total = int(total_m.group(1).replace(",", "")) if total_m else sum(days.values())
+        return total, dict(sorted(days.items()))
+    except Exception as exc:
+        print(f"[warn] GitHub contributions HTML fetch failed, using cache: {exc}")
+        return fallback_total, fallback_days
+
+
+def compute_gh_streaks(days: dict[str, int]) -> dict[str, Any]:
+    if not days:
+        return {"current": 0, "cur_start": "", "cur_end": "", "longest": 0, "long_start": "", "long_end": "", "active_days": 0}
+    sorted_items = sorted(days.items())
+    today = dt.datetime.now(dt.timezone.utc).date()
+
+    # Longest streak across the calendar
+    longest = 0
+    long_start = long_end = ""
+    run = 0
+    run_start = ""
+    prev_date: dt.date | None = None
+    active_days = 0
+
+    for d_str, cnt in sorted_items:
+        cur_date = dt.date.fromisoformat(d_str)
+        if cnt > 0:
+            active_days += 1
+            if prev_date is not None and (cur_date - prev_date).days == 1 and run > 0:
+                run += 1
+            else:
+                run = 1
+                run_start = d_str
+            if run >= longest:
+                longest = run
+                long_start = run_start
+                long_end = d_str
+        else:
+            run = 0
+        prev_date = cur_date
+
+    # Current streak ending at latest active day if today or yesterday
+    day_map = {dt.date.fromisoformat(k): v for k, v in sorted_items}
+    latest_candidates = [d for d in day_map if d <= today]
+    cur = 0
+    cur_start = cur_end = ""
+    if latest_candidates:
+        probe = max(latest_candidates)
+        if day_map.get(probe, 0) == 0:
+            probe -= dt.timedelta(days=1)
+        if day_map.get(probe, 0) > 0:
+            cur_end = probe.isoformat()
+            while day_map.get(probe, 0) > 0:
+                cur += 1
+                cur_start = probe.isoformat()
+                probe -= dt.timedelta(days=1)
+
+    return {
+        "current": cur,
+        "cur_start": cur_start,
+        "cur_end": cur_end,
+        "longest": longest,
+        "long_start": long_start,
+        "long_end": long_end,
+        "active_days": active_days,
+    }
+
+
+def fmt_short_date(d_str: str) -> str:
+    if not d_str:
+        return "—"
+    d = dt.date.fromisoformat(d_str)
+    return d.strftime("%b ") + str(d.day)
+
+
 def fetch_github(fallback: dict[str, Any]) -> dict[str, Any]:
     headers = gh_headers()
+    contrib_total, contrib_days = fetch_github_contributions(
+        int(fallback.get("contributions_total", 318)),
+        dict(fallback.get("contributions_days", {})),
+    )
     try:
         u1 = http_json(f"https://api.github.com/users/{PRIMARY_USER}", headers=headers)
         u2 = http_json(f"https://api.github.com/users/{BACKUP_USER}", headers=headers)
@@ -182,10 +295,15 @@ def fetch_github(fallback: dict[str, Any]) -> dict[str, Any]:
             "repo_stars": repo_stars,
             "public_repos": int(u1.get("public_repos", 0)) + int(u2.get("public_repos", 0)),
             "followers": int(u1.get("followers", 0)) + int(u2.get("followers", 0)),
+            "contributions_total": contrib_total,
+            "contributions_days": contrib_days,
         }
     except Exception as exc:
         print(f"[warn] GitHub fetch failed, using cache: {exc}")
-        return fallback
+        out = dict(fallback)
+        out["contributions_total"] = contrib_total
+        out["contributions_days"] = contrib_days
+        return out
 
 
 def compute_current_streak(calendar: dict[str, int], fallback_streak: int) -> int:
@@ -900,6 +1018,106 @@ def render_project_cards(data: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def render_github_streak(data: dict[str, Any]) -> str:
+    gh = data["github"]
+    total = int(gh.get("contributions_total", 0))
+    days: dict[str, int] = gh.get("contributions_days") or {}
+    st = compute_gh_streaks(days)
+
+    cur = st["current"]
+    lng = st["longest"]
+    cur_range = f"{fmt_short_date(st['cur_start'])} – {fmt_short_date(st['cur_end'])}" if cur else "No active streak"
+    lng_range = f"{fmt_short_date(st['long_start'])} – {fmt_short_date(st['long_end'])}" if lng else "—"
+
+    w, h = 1200, 224
+
+    # Center streak ring
+    r = 52
+    circ = 2 * math.pi * r
+    pct = min(1.0, max(0.08, cur / max(30, lng, 1)))
+    dash = circ * pct
+    cx_r, cy_r = 600, 108
+
+    # Mini last-14-days sparkline strip at bottom inside footer band
+    sorted_days = sorted(days.items())[-14:] if days else []
+    max_cnt = max((c for _, c in sorted_days), default=1) or 1
+    spark = []
+    if sorted_days:
+        sx0 = 420
+        step = 26
+        for idx, (d_str, cnt) in enumerate(sorted_days):
+            bx = sx0 + idx * step
+            bh = 4 if cnt == 0 else max(7, min(20, int(round(20 * (math.log1p(cnt) / math.log1p(max_cnt))))))
+            by = 200 - bh
+            fill = "#232329" if cnt == 0 else (WHITE if cnt >= max_cnt * 0.5 else ("#d4d4d8" if cnt >= 5 else "#71717a"))
+            spark.append(f'<rect x="{bx}" y="{by}" width="18" height="{bh}" rx="3" fill="{fill}"><title>{d_str}: {cnt}</title></rect>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub Streak — {cur} Days">
+  <defs>
+    <linearGradient id="ghsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="ghsRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="ghsSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ghsGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="ghsClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .mono {{ font-family: {MONO}; }}
+    .sans {{ font-family: {SANS}; }}
+    @keyframes ghsBreathe {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.65; }} }}
+    @keyframes ghsSweep {{ 0% {{ transform: translateX(-280px); }} 100% {{ transform: translateX(1320px); }} }}
+    .ring {{ animation: ghsBreathe 3s ease-in-out infinite; }}
+    .sweep {{ animation: ghsSweep 10s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#ghsClip)">
+    <rect width="{w}" height="{h}" fill="url(#ghsBg)"/>
+    <rect class="sweep" x="0" y="0" width="220" height="{h}" fill="url(#ghsSheen)"/>
+
+    <!-- Dividers -->
+    <line x1="400" y1="34" x2="400" y2="162" stroke="{BORDER}" stroke-width="1"/>
+    <line x1="800" y1="34" x2="800" y2="162" stroke="{BORDER}" stroke-width="1"/>
+
+    <!-- Left: Total Contributions -->
+    <text x="200" y="96" text-anchor="middle" class="sans" font-size="48" font-weight="800" fill="{WHITE}">{total:,}</text>
+    <text x="200" y="124" text-anchor="middle" class="mono" font-size="11.2" font-weight="600" letter-spacing="1.2" fill="{SILVER}">TOTAL CONTRIBUTIONS</text>
+    <text x="200" y="146" text-anchor="middle" class="mono" font-size="10.2" fill="{GRAY}">LAST 365 DAYS  ·  {st['active_days']} ACTIVE</text>
+
+    <!-- Center: Current Streak Ring -->
+    <circle cx="{cx_r}" cy="{cy_r}" r="{r}" fill="none" stroke="#1f1f24" stroke-width="8"/>
+    <circle class="ring" cx="{cx_r}" cy="{cy_r}" r="{r}" fill="none" stroke="url(#ghsRing)" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="{dash:.2f} {circ:.2f}" transform="rotate(-90 {cx_r} {cy_r})" filter="url(#ghsGlow)"/>
+    <text x="{cx_r}" y="{cy_r + 12}" text-anchor="middle" class="sans" font-size="38" font-weight="800" fill="{WHITE}">{cur}</text>
+    <text x="{cx_r}" y="{cy_r + 30}" text-anchor="middle" class="mono" font-size="8.8" letter-spacing="1.4" fill="{ASH}">{"DAY" if cur == 1 else "DAYS"}</text>
+    <text x="{cx_r}" y="176" text-anchor="middle" class="mono" font-size="11" font-weight="700" letter-spacing="1.2" fill="{SILVER}" opacity="0">.</text>
+
+    <!-- Right: Longest Streak -->
+    <text x="1000" y="96" text-anchor="middle" class="sans" font-size="48" font-weight="800" fill="{WHITE}">{lng}</text>
+    <text x="1000" y="124" text-anchor="middle" class="mono" font-size="11.2" font-weight="600" letter-spacing="1.2" fill="{SILVER}">LONGEST STREAK</text>
+    <text x="1000" y="146" text-anchor="middle" class="mono" font-size="10.2" fill="{GRAY}">{esc(lng_range)}</text>
+
+    <!-- Bottom live strip -->
+    <line x1="28" y1="170" x2="{w - 28}" y2="170" stroke="#1e1e23" stroke-width="1"/>
+    <text x="34" y="196" class="mono" font-size="10" font-weight="600" letter-spacing="1.1" fill="{SILVER}">CURRENT STREAK: <tspan fill="{WHITE}">{cur} {"DAY" if cur == 1 else "DAYS"}</tspan>  <tspan fill="{GRAY}">({esc(cur_range)})</tspan></text>
+    {"".join(spark)}
+    <text x="{w - 34}" y="196" text-anchor="end" class="mono" font-size="9.2" fill="{GRAY}">LAST 14 DAYS  ·  SYNCED {esc(data["updated_utc"])}</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+</svg>
+"""
+
+
 def render_connect_button(label: str, icon_svg: str, width: int = 160) -> str:
     h = 44
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{esc(label)}">
@@ -1007,6 +1225,7 @@ def main() -> None:
         "hero-banner.svg": render_hero_banner(),
         "tech-stack.svg": render_tech_stack(),
         "leetcode-streak.svg": render_leetcode_streak(data),
+        "github-streak.svg": render_github_streak(data),
         "footer-wave.svg": render_footer_wave(),
     }
     outputs.update(render_project_cards(data))

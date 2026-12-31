@@ -74,7 +74,7 @@ Bio       :: "Hes All That !!!"
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com/?user=isitOmYESITIS&background=09090b&border=27272a&stroke=27272a&ring=f4f4f5&fire=ffffff&currStreakLabel=e4e4e7&sideLabels=a1a1aa&currStreakNum=ffffff&sideNums=e4e4e7&dates=71717a&border_radius=12" alt="GitHub Streak Stats" />
+<img src="./assets/github-streak.svg" width="100%" alt="GitHub Streak Stats" />
 
 <br/><br/>
 
