@@ -1,4 +1,4 @@
-name: Update Profile HUD
+name: Update Profile
 
 on:
   schedule:
@@ -15,8 +15,8 @@ permissions:
   contents: write
 
 jobs:
-  telemetry-hud:
-    name: Regenerate SVG HUD Telemetry
+  update-assets:
+    name: Refresh LeetCode Streak & SVGs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate futuristic SVG assets
+      - name: Generate monochrome SVG assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_profile.py
@@ -40,12 +40,12 @@ jobs:
           if git diff --cached --quiet; then
             echo "No asset changes to commit."
           else
-            git commit -m "chore: refresh live profile telemetry SVGs"
+            git commit -m "chore: update live LeetCode streak & profile SVGs"
             git push
           fi
 
   contribution-snake:
-    name: Generate Contribution Snake
+    name: Generate Monochrome Contribution Snake
     runs-on: ubuntu-latest
     steps:
       - name: Generate snake SVGs
@@ -53,8 +53,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-light
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#00f5a0&color_dots=#0e1722,#065f46,#059669,#10b981,#00f5a0&palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#18181b&color_dots=#f4f4f5,#d4d4d8,#a1a1aa,#52525b,#18181b
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#ffffff&color_dots=#151519,#3f3f46,#71717a,#d4d4d8,#ffffff&palette=github-dark
 
       - name: Publish snake to output branch
         uses: crazy-max/ghaction-github-pages@v4

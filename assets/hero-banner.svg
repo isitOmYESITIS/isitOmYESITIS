@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" role="img" aria-label="Om Makwana — AI Engineer">
+  <defs>
+    <linearGradient id="hbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="50%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#a1a1aa" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.075"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4d4d8"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d4d4d8"/>
+    </linearGradient>
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#27272a" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4d4d8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#18181b" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="wave3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#71717a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f4f4f5" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="hbClip">
+      <rect x="0.75" y="0.75" width="1198.5" height="288.5" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono','Fira Code','SF Mono','Cascadia Code','Consolas',ui-monospace,monospace; }
+    .sans { font-family: 'Inter','Segoe UI','Helvetica Neue',Arial,system-ui,sans-serif; }
+    @keyframes driftSlow { from { transform: translateX(0px); } to { transform: translateX(-1200px); } }
+    @keyframes driftMed  { from { transform: translateX(-1200px); } to { transform: translateX(0px); } }
+    @keyframes driftFast { from { transform: translateX(0px); } to { transform: translateX(-1200px); } }
+    @keyframes sheen { 0% { transform: translateX(-320px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateX(1320px); opacity: 0; } }
+    @keyframes orbFloat1 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(34px, -18px); } }
+    @keyframes orbFloat2 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-28px, 16px); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; r: 3.4; } 50% { opacity: 0.35; r: 5.5; } }
+    @keyframes moteUp { 0% { transform: translateY(0px); opacity: 0; } 25% { opacity: 0.65; } 80% { opacity: 0.35; } 100% { transform: translateY(-130px); opacity: 0; } }
+    @keyframes curBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes phrase1 { 0%, 30% { opacity: 1; } 34%, 96% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes phrase2 { 0%, 30% { opacity: 0; } 34%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+    @keyframes phrase3 { 0%, 63% { opacity: 0; } 67%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+    .w1 { animation: driftSlow 26s linear infinite; }
+    .w2 { animation: driftMed 19s linear infinite; }
+    .w3 { animation: driftFast 13s linear infinite; }
+    .sheen { animation: sheen 8s ease-in-out infinite; }
+    .orb1 { animation: orbFloat1 11s ease-in-out infinite; }
+    .orb2 { animation: orbFloat2 13s ease-in-out infinite; }
+    .pdot { animation: pulseDot 2.2s ease-in-out infinite; }
+    .cur { animation: curBlink 1.1s steps(1) infinite; }
+    .m1 { animation: moteUp 7s ease-in-out infinite; }
+    .m2 { animation: moteUp 9s ease-in-out 2s infinite; }
+    .m3 { animation: moteUp 8s ease-in-out 4s infinite; }
+    .m4 { animation: moteUp 10s ease-in-out 1s infinite; }
+    .m5 { animation: moteUp 7.5s ease-in-out 3.2s infinite; }
+    .ph1 { animation: phrase1 9s ease-in-out infinite; }
+    .ph2 { animation: phrase2 9s ease-in-out infinite; }
+    .ph3 { animation: phrase3 9s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#hbClip)">
+    <rect width="1200" height="290" fill="url(#hbBg)"/>
+    <rect width="1200" height="290" fill="url(#topGlow)"/>
+
+    <!-- Soft fluid monochrome aurora orbs -->
+    <ellipse class="orb1" cx="260" cy="86" rx="190" ry="95" fill="#ffffff" fill-opacity="0.06" filter="url(#softBlur)"/>
+    <ellipse class="orb2" cx="940" cy="118" rx="210" ry="100" fill="#d4d4d8" fill-opacity="0.05" filter="url(#softBlur)"/>
+
+    <!-- Subtle diagonal sheen sweep -->
+    <polygon class="sheen" points="0,0 180,0 80,290 -100,290" fill="url(#sheenGrad)"/>
+
+    <!-- Floating micro motes -->
+    <circle class="m1" cx="170" cy="210" r="1.6" fill="#e4e4e7"/>
+    <circle class="m2" cx="350" cy="228" r="1.3" fill="#a1a1aa"/>
+    <circle class="m3" cx="820" cy="218" r="1.7" fill="#f4f4f5"/>
+    <circle class="m4" cx="1010" cy="230" r="1.4" fill="#a1a1aa"/>
+    <circle class="m5" cx="620" cy="238" r="1.2" fill="#d4d4d8"/>
+
+    <!-- Layered fluid monochrome sine waves -->
+    <path class="w1" d="M 0,290 L 0.0,212.1 L 37.5,218.3 L 75.0,223.7 L 112.5,227.7 L 150.0,230.3 L 187.5,231.2 L 225.0,230.6 L 262.5,228.7 L 300.0,225.9 L 337.5,222.5 L 375.0,218.9 L 412.5,215.4 L 450.0,212.2 L 487.5,209.5 L 525.0,207.2 L 562.5,205.2 L 600.0,203.3 L 637.5,201.3 L 675.0,199.1 L 712.5,196.5 L 750.0,193.6 L 787.5,190.5 L 825.0,187.4 L 862.5,184.7 L 900.0,182.7 L 937.5,181.9 L 975.0,182.4 L 1012.5,184.4 L 1050.0,187.9 L 1087.5,192.8 L 1125.0,198.8 L 1162.5,205.4 L 1200.0,212.1 L 1237.5,218.3 L 1275.0,223.7 L 1312.5,227.7 L 1350.0,230.3 L 1387.5,231.2 L 1425.0,230.6 L 1462.5,228.7 L 1500.0,225.9 L 1537.5,222.5 L 1575.0,218.9 L 1612.5,215.4 L 1650.0,212.2 L 1687.5,209.5 L 1725.0,207.2 L 1762.5,205.2 L 1800.0,203.3 L 1837.5,201.3 L 1875.0,199.1 L 1912.5,196.5 L 1950.0,193.6 L 1987.5,190.5 L 2025.0,187.4 L 2062.5,184.7 L 2100.0,182.7 L 2137.5,181.9 L 2175.0,182.4 L 2212.5,184.4 L 2250.0,187.9 L 2287.5,192.8 L 2325.0,198.8 L 2362.5,205.4 L 2400.0,212.1 L 2400,290 Z" fill="url(#wave1)"/>
+    <path class="w2" d="M 0,290 L 0.0,242.5 L 37.5,238.5 L 75.0,234.1 L 112.5,229.7 L 150.0,225.6 L 187.5,222.1 L 225.0,219.3 L 262.5,217.3 L 300.0,215.9 L 337.5,215.0 L 375.0,214.4 L 412.5,214.0 L 450.0,213.5 L 487.5,213.0 L 525.0,212.4 L 562.5,211.8 L 600.0,211.5 L 637.5,211.6 L 675.0,212.3 L 712.5,214.0 L 750.0,216.5 L 787.5,220.0 L 825.0,224.2 L 862.5,229.1 L 900.0,234.1 L 937.5,238.9 L 975.0,243.1 L 1012.5,246.4 L 1050.0,248.4 L 1087.5,248.9 L 1125.0,248.0 L 1162.5,245.8 L 1200.0,242.5 L 1237.5,238.5 L 1275.0,234.1 L 1312.5,229.7 L 1350.0,225.6 L 1387.5,222.1 L 1425.0,219.3 L 1462.5,217.3 L 1500.0,215.9 L 1537.5,215.0 L 1575.0,214.4 L 1612.5,214.0 L 1650.0,213.5 L 1687.5,213.0 L 1725.0,212.4 L 1762.5,211.8 L 1800.0,211.5 L 1837.5,211.6 L 1875.0,212.3 L 1912.5,214.0 L 1950.0,216.5 L 1987.5,220.0 L 2025.0,224.2 L 2062.5,229.1 L 2100.0,234.1 L 2137.5,238.9 L 2175.0,243.1 L 2212.5,246.4 L 2250.0,248.4 L 2287.5,248.9 L 2325.0,248.0 L 2362.5,245.8 L 2400.0,242.5 L 2400,290 Z" fill="url(#wave2)"/>
+    <path class="w3" d="M 0,290 L 0.0,235.9 L 37.5,235.7 L 75.0,236.0 L 112.5,236.8 L 150.0,237.9 L 187.5,239.0 L 225.0,240.0 L 262.5,240.9 L 300.0,241.8 L 337.5,242.6 L 375.0,243.5 L 412.5,244.7 L 450.0,246.1 L 487.5,248.0 L 525.0,250.2 L 562.5,252.8 L 600.0,255.5 L 637.5,258.3 L 675.0,260.7 L 712.5,262.6 L 750.0,263.8 L 787.5,264.0 L 825.0,263.2 L 862.5,261.5 L 900.0,258.8 L 937.5,255.5 L 975.0,251.7 L 1012.5,247.9 L 1050.0,244.2 L 1087.5,241.1 L 1125.0,238.5 L 1162.5,236.8 L 1200.0,235.9 L 1237.5,235.7 L 1275.0,236.0 L 1312.5,236.8 L 1350.0,237.9 L 1387.5,239.0 L 1425.0,240.0 L 1462.5,240.9 L 1500.0,241.8 L 1537.5,242.6 L 1575.0,243.5 L 1612.5,244.7 L 1650.0,246.1 L 1687.5,248.0 L 1725.0,250.2 L 1762.5,252.8 L 1800.0,255.5 L 1837.5,258.3 L 1875.0,260.7 L 1912.5,262.6 L 1950.0,263.8 L 1987.5,264.0 L 2025.0,263.2 L 2062.5,261.5 L 2100.0,258.8 L 2137.5,255.5 L 2175.0,251.7 L 2212.5,247.9 L 2250.0,244.2 L 2287.5,241.1 L 2325.0,238.5 L 2362.5,236.8 L 2400.0,235.9 L 2400,290 Z" fill="url(#wave3)"/>
+
+    <!-- Open to internships pill -->
+    <rect x="444" y="34" width="312" height="26" rx="13" fill="#141418" fill-opacity="0.88" stroke="#3f3f46" stroke-width="1"/>
+    <circle class="pdot" cx="464" cy="47" r="3.4" fill="#ffffff"/>
+    <text x="478" y="51" class="mono" font-size="10.4" font-weight="600" letter-spacing="1.2" fill="#d4d4d8">OPEN TO REMOTE / WFH INTERNSHIPS</text>
+
+    <!-- Main centered display title -->
+    <text x="600" y="128" text-anchor="middle" class="sans" font-size="60" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">Om Makwana</text>
+
+    <!-- Subtle hairline shimmer divider -->
+    <rect x="380" y="142" width="440" height="1.2" rx="1" fill="url(#dividerGrad)"/>
+
+    <!-- Role subtitle -->
+    <text x="600" y="170" text-anchor="middle" class="sans" font-size="18.5" font-weight="400" letter-spacing="0.4" fill="#d4d4d8">AI Engineer  ·  CS Student (AI)  ·  Year 3 / Semester 6</text>
+
+    <!-- Cross-fading rotating subtitle phrases -->
+    <g class="mono" font-size="12.5" letter-spacing="0.9" fill="#a1a1aa">
+      <text class="ph1" x="600" y="202" text-anchor="middle">&gt; Building privacy-first Rust agents &amp; autonomous AI systems<tspan class="cur" fill="#ffffff"> ▌</tspan></text>
+      <text class="ph2" x="600" y="202" text-anchor="middle">&gt; Cross-model LLM orchestration · PyTorch · FastAPI<tspan class="cur" fill="#ffffff"> ▌</tspan></text>
+      <text class="ph3" x="600" y="202" text-anchor="middle">&gt; Vadodara, India · 193-day LeetCode peak streak · @isitOmYESITIS<tspan class="cur" fill="#ffffff"> ▌</tspan></text>
+    </g>
+
+    <!-- Bottom micro metadata inside wave -->
+    <text x="600" y="268" text-anchor="middle" class="mono" font-size="10.2" letter-spacing="1.6" fill="#a1a1aa">ISITOMYESITIS  ·  VADODARA, GUJARAT, IN  ·  HES ALL THAT !!!</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="288.5" rx="18" fill="none" stroke="#27272a" stroke-width="1.2"/>
+</svg>

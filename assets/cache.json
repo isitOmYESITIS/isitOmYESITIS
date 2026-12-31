@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-31 10:20 UTC",
+  "updated_utc": "2026-12-31 10:24 UTC",
   "leetcode": {
     "username": "Om_Makwana",
     "streak": 193,
     "total_active_days": 196,
-    "ranking": 803583,
+    "ranking": 795114,
     "solved_all": 222,
     "solved_easy": 59,
     "solved_medium": 110,
@@ -212,11 +212,6 @@
     }
   },
   "github": {
-    "total_stars": 8,
-    "orig_repos": 5,
-    "total_public_repos": 42,
-    "total_followers": 8,
-    "member_since": "2022",
     "repo_stars": {
       "HellDive": 3,
       "C.O.N.D.U.I.T": 1,
@@ -224,16 +219,7 @@
       "HHGoa-Builder-ID": 0,
       "DAA-Assignment": 0
     },
-    "languages": {
-      "Rust": 1397865,
-      "TypeScript": 206170,
-      "Python": 109358,
-      "CSS": 101271,
-      "HTML": 26647,
-      "JavaScript": 132472,
-      "PowerShell": 6326,
-      "Shell": 634,
-      "ASL": 18419
-    }
+    "public_repos": 42,
+    "followers": 8
   }
 }
