@@ -36,68 +36,25 @@ Bio       :: "Hes All That !!!"
 
 ## Featured Projects
 
-<table>
-<tr>
-<td colspan="2" width="100%" valign="top">
+<div align="center">
 
-### ▲ HellDive &nbsp;<sub>`FLAGSHIP · 3★ · Apache-2.0`</sub>
+<a href="https://github.com/isitOmYESITIS/HellDive">
+  <img src="./assets/project-helldive.svg" width="100%" alt="HellDive — Flagship Windows Desktop Agent" />
+</a>
 
-Open-source, model-agnostic, privacy-first **Windows 10/11 desktop agent** — pure Rust core (`12` crates, `196` passing tests), Tauri v2 shell, SolidJS UI, fail-closed L1–L4 safety gate, zero Python, and zero telemetry (`~4.55 MiB` build).
+<br/><br/>
 
-`Rust 1.100.1` · `Tauri v2` · `SolidJS` · `TypeScript` · `Win32 / UIA` · `Ollama / BYO Key`
+<p align="center">
+  <a href="https://github.com/Omkmakwana-SUPPORT/C.O.N.D.U.I.T"><img src="./assets/project-conduit.svg" width="49%" alt="C.O.N.D.U.I.T — Cross-Model AI Orchestration" /></a>&nbsp;&nbsp;<a href="https://github.com/Omkmakwana-SUPPORT/Lenovo-LOQ-15IRX9-EFI"><img src="./assets/project-efi.svg" width="49%" alt="Lenovo-LOQ-15IRX9-EFI — OpenCore Hackintosh EFI" /></a>
+</p>
 
-<br/>
+<a href="https://github.com/Omkmakwana-SUPPORT/HHGoa-Builder-ID">
+  <img src="./assets/project-hhgoa.svg" width="100%" alt="HHGoa-Builder-ID — Live Web App" />
+</a>
 
-**[Explore HellDive ↗](https://github.com/isitOmYESITIS/HellDive)**
+<p align="right"><sub><a href="https://hh-goa-builder-id-tawny.vercel.app">Live Demo: hh-goa-builder-id-tawny.vercel.app ↗</a></sub></p>
 
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-### C.O.N.D.U.I.T &nbsp;<sub>`1★`</sub>
-
-Cross-model AI orchestration platform enabling multiple agents to collaborate via a **3-stage pipeline**: distributed gathering → anonymized peer evaluation → orchestrator synthesis.
-
-`Python` · `FastAPI` · `React 19` · `Vite` · `LLMs`
-
-<br/>
-
-**[Repository ↗](https://github.com/Omkmakwana-SUPPORT/C.O.N.D.U.I.T)**
-
-</td>
-<td width="50%" valign="top">
-
-### Lenovo-LOQ-15IRX9-EFI &nbsp;<sub>`4★`</sub>
-
-Hardware-specific **OpenCore Hackintosh EFI** running **macOS Sequoia 15.8.3** on the Lenovo LOQ 15IRX9 (`i5-13450HX`, RTX 3050, Realtek RTL8852BE, ELAN06FA).
-
-`OpenCore` · `ASL` · `ACPI / Kexts` · `macOS 15.8.3`
-
-<br/>
-
-**[Repository ↗](https://github.com/Omkmakwana-SUPPORT/Lenovo-LOQ-15IRX9-EFI)**
-
-</td>
-</tr>
-
-<tr>
-<td colspan="2" width="100%" valign="top">
-
-### HHGoa-Builder-ID
-
-Official **Hacker House Goa 2026** X PFP Frame &amp; Builder ID generator with interactive themes and Web Audio (`#FrameInGoa`).
-
-`JavaScript` · `HTML5` · `CSS3` · `Web Audio` · `Vercel`
-
-<br/>
-
-**[Repository ↗](https://github.com/Omkmakwana-SUPPORT/HHGoa-Builder-ID)** &nbsp;·&nbsp; **[Live Demo ↗](https://hh-goa-builder-id-tawny.vercel.app)**
-
-</td>
-</tr>
-</table>
+</div>
 
 ---
 

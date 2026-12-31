@@ -623,6 +623,283 @@ def render_leetcode_streak(data: dict[str, Any]) -> str:
 """
 
 
+def mono_pills(items: list[str], x: float, y: float, font_size: float = 10.0, pad_x: float = 11.0, h: int = 24, gap: float = 8.0) -> str:
+    out = []
+    cx = x
+    for item in items:
+        pw = max(48.0, len(item) * (font_size * 0.72) + pad_x * 2)
+        out.append(
+            f'<rect x="{cx:.1f}" y="{y:.1f}" width="{pw:.1f}" height="{h}" rx="6" fill="#141418" stroke="{BORDER}" stroke-width="1"/>'
+            f'<text x="{cx + pw / 2:.1f}" y="{y + h * 0.65:.1f}" text-anchor="middle" class="mono" font-size="{font_size}" font-weight="500" fill="{SILVER}">{esc(item)}</text>'
+        )
+        cx += pw + gap
+    return "".join(out)
+
+
+def render_project_helldive(data: dict[str, Any]) -> str:
+    stars = data["github"]["repo_stars"].get("HellDive", 3)
+    w, h = 1200, 268
+    pills = mono_pills(["Rust 1.100.1", "Tauri v2", "SolidJS", "12 Crates", "196 Tests", "4.55 MiB"], 42, 206, font_size=10.2, pad_x=11, h=26, gap=9)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="HellDive — Flagship Project">
+  <defs>
+    <linearGradient id="phdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131317"/>
+      <stop offset="55%" stop-color="#0b0b0e"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="phdGlow" cx="15%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phdSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="phdClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .mono {{ font-family: {MONO}; }}
+    .sans {{ font-family: {SANS}; }}
+    @keyframes phdFlow {{ from {{ stroke-dashoffset: 24; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes phdSweep {{ 0% {{ transform: translateX(-320px); }} 100% {{ transform: translateX(1320px); }} }}
+    @keyframes phdPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .flow {{ stroke-dasharray: 5 5; animation: phdFlow 1.8s linear infinite; }}
+    .sweep {{ animation: phdSweep 9.5s ease-in-out infinite; }}
+    .pdot {{ animation: phdPulse 2.2s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#phdClip)">
+    <rect width="{w}" height="{h}" fill="url(#phdBg)"/>
+    <rect width="{w}" height="{h}" fill="url(#phdGlow)"/>
+    <polygon class="sweep" points="0,0 180,0 90,{h} -90,{h}" fill="url(#phdSheen)"/>
+    <rect x="0" y="0" width="{w}" height="2" fill="#f4f4f5" fill-opacity="0.28"/>
+
+    <!-- Top meta badges -->
+    <rect x="42" y="34" width="166" height="26" rx="13" fill="#18181c" stroke="{BORDER_HI}" stroke-width="1"/>
+    <circle class="pdot" cx="58" cy="47" r="3.4" fill="{WHITE}"/>
+    <text x="70" y="51" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.2" fill="{WHITE}">FLAGSHIP  ·  01</text>
+
+    <rect x="220" y="34" width="84" height="26" rx="13" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+    <text x="262" y="51" text-anchor="middle" class="mono" font-size="10.2" fill="{SILVER}">★ {stars}</text>
+
+    <rect x="316" y="34" width="114" height="26" rx="13" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+    <text x="373" y="51" text-anchor="middle" class="mono" font-size="10" fill="{ASH}">APACHE-2.0</text>
+
+    <!-- Title + Subtitle -->
+    <text x="42" y="114" class="sans" font-size="44" font-weight="800" letter-spacing="-1.2" fill="{WHITE}">HellDive</text>
+    <text x="234" y="109" class="mono" font-size="12" fill="{GRAY}">isitOmYESITIS / HellDive</text>
+
+    <text x="42" y="149" class="sans" font-size="16" fill="{SILVER}">Open-source, model-agnostic, privacy-first <tspan fill="{WHITE}" font-weight="600">Windows 10/11 desktop agent</tspan>.</text>
+    <text x="42" y="175" class="sans" font-size="14.8" fill="{ASH}">Pure Rust core, fail-closed L1–L4 safety gate, zero Python, and zero telemetry.</text>
+
+    {pills}
+
+    <!-- Right minimal monochrome pipeline panel -->
+    <g transform="translate(690, 34)">
+      <rect x="0" y="0" width="468" height="200" rx="14" fill="#0d0d10" stroke="{BORDER}" stroke-width="1"/>
+      <text x="22" y="29" class="mono" font-size="9.8" font-weight="600" letter-spacing="1.4" fill="{GRAY}">ARCHITECTURE</text>
+      <text x="446" y="29" text-anchor="end" class="mono" font-size="9.8" fill="{SILVER}">EXPLORE REPO  ↗</text>
+      <line x1="22" y1="42" x2="446" y2="42" stroke="#1e1e23" stroke-width="1"/>
+
+      <!-- Flowing connector lines -->
+      <line x1="112" y1="104" x2="132" y2="104" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <line x1="224" y1="104" x2="244" y2="104" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <line x1="336" y1="104" x2="356" y2="104" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+
+      <!-- 4 clean monochrome boxes -->
+      <rect x="20" y="72" width="92" height="64" rx="9" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+      <text x="66" y="100" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{TEXT}">WIN32</text>
+      <text x="66" y="118" text-anchor="middle" class="mono" font-size="8.8" fill="{GRAY}">Capture</text>
+
+      <rect x="132" y="72" width="92" height="64" rx="9" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+      <text x="178" y="100" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{TEXT}">PRIVACY</text>
+      <text x="178" y="118" text-anchor="middle" class="mono" font-size="8.8" fill="{GRAY}">Mask/Scrub</text>
+
+      <rect x="244" y="72" width="92" height="64" rx="9" fill="#1b1b20" stroke="{SILVER}" stroke-opacity="0.55" stroke-width="1.2"/>
+      <text x="290" y="100" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{WHITE}">GATE</text>
+      <text x="290" y="118" text-anchor="middle" class="mono" font-size="8.8" fill="{SILVER}">L1–L4 Safe</text>
+
+      <rect x="356" y="72" width="92" height="64" rx="9" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+      <text x="402" y="100" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{TEXT}">DRIVE</text>
+      <text x="402" y="118" text-anchor="middle" class="mono" font-size="8.8" fill="{GRAY}">Esc×2 Stop</text>
+
+      <text x="22" y="176" class="mono" font-size="9.5" fill="{GRAY}">KILL SWITCH: <tspan fill="{SILVER}">Esc × 2</tspan></text>
+      <text x="446" y="176" text-anchor="end" class="mono" font-size="9.5" fill="{ASH}">OLLAMA  ·  BYO KEY  ·  OFFLINE</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{BORDER_HI}" stroke-width="1.2"/>
+</svg>
+"""
+
+
+def render_project_half_card(
+    *,
+    index_label: str,
+    title: str,
+    repo_slug: str,
+    star_badge: str,
+    desc1: str,
+    desc2: str,
+    tags: list[str],
+    diagram_svg: str,
+) -> str:
+    w, h = 588, 286
+    pills = mono_pills(tags, 32, 232, font_size=9.8, pad_x=10, h=24, gap=8)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">
+  <defs>
+    <linearGradient id="hcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121216"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="hcGlow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hcClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .mono {{ font-family: {MONO}; }}
+    .sans {{ font-family: {SANS}; }}
+    @keyframes hcFlow {{ from {{ stroke-dashoffset: 20; }} to {{ stroke-dashoffset: 0; }} }}
+    .flow {{ stroke-dasharray: 4 4; animation: hcFlow 1.8s linear infinite; }}
+  </style>
+  <g clip-path="url(#hcClip)">
+    <rect width="{w}" height="{h}" fill="url(#hcBg)"/>
+    <rect width="{w}" height="{h}" fill="url(#hcGlow)"/>
+
+    <!-- Top meta -->
+    <text x="32" y="34" class="mono" font-size="10" font-weight="600" letter-spacing="1.4" fill="{GRAY}">{esc(index_label)}</text>
+    <rect x="{w - 102}" y="18" width="70" height="24" rx="12" fill="#141418" stroke="{BORDER}" stroke-width="1"/>
+    <text x="{w - 67}" y="34" text-anchor="middle" class="mono" font-size="10" fill="{SILVER}">{esc(star_badge)}</text>
+
+    <!-- Minimal monochrome schematic band -->
+    <rect x="32" y="52" width="{w - 64}" height="68" rx="10" fill="#0d0d10" stroke="#1e1e23" stroke-width="1"/>
+    {diagram_svg}
+
+    <!-- Title + repo + airy description -->
+    <text x="32" y="154" class="sans" font-size="25" font-weight="800" letter-spacing="-0.5" fill="{WHITE}">{esc(title)}</text>
+    <text x="32" y="174" class="mono" font-size="10" fill="{GRAY}">{esc(repo_slug)}</text>
+
+    <text x="32" y="198" class="sans" font-size="14" fill="{SILVER}">{esc(desc1)}</text>
+    <text x="32" y="218" class="sans" font-size="14" fill="{ASH}">{esc(desc2)}</text>
+
+    {pills}
+    <text x="{w - 32}" y="248" text-anchor="end" class="mono" font-size="10.2" fill="{ASH}">REPO ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+</svg>
+"""
+
+
+def render_project_hhgoa() -> str:
+    w, h = 1200, 152
+    pills = mono_pills(["JavaScript", "HTML5", "CSS3", "Web Audio", "Vercel"], 210, 102, font_size=10, pad_x=11, h=24, gap=8)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="HHGoa-Builder-ID">
+  <defs>
+    <linearGradient id="hgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121216"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <clipPath id="hgClip"><rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16"/></clipPath>
+  </defs>
+  <style>
+    .mono {{ font-family: {MONO}; }}
+    .sans {{ font-family: {SANS}; }}
+    @keyframes scanY {{ 0%, 100% {{ transform: translateY(0px); opacity: 0.7; }} 50% {{ transform: translateY(72px); opacity: 0.25; }} }}
+    .id-scan {{ animation: scanY 3.2s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#hgClip)">
+    <rect width="{w}" height="{h}" fill="url(#hgBg)"/>
+
+    <!-- Left minimal monochrome ID badge emblem -->
+    <g transform="translate(38, 30)">
+      <rect x="0" y="0" width="144" height="92" rx="11" fill="#0d0d10" stroke="{BORDER_HI}" stroke-width="1"/>
+      <circle cx="38" cy="46" r="18" fill="none" stroke="{SILVER}" stroke-width="1.5"/>
+      <circle cx="38" cy="42" r="5.5" fill="{WHITE}"/>
+      <path d="M26 59 Q38 48 50 59" fill="none" stroke="{WHITE}" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="68" y1="36" x2="126" y2="36" stroke="{SILVER}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="68" y1="49" x2="114" y2="49" stroke="{GRAY}" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="68" y1="62" x2="100" y2="62" stroke="{SLATE}" stroke-width="1.8" stroke-linecap="round"/>
+      <line class="id-scan" x1="8" y1="10" x2="136" y2="10" stroke="{WHITE}" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+
+    <!-- Center copy -->
+    <text x="210" y="34" class="mono" font-size="9.8" font-weight="600" letter-spacing="1.4" fill="{GRAY}">04  ·  LIVE WEB APP  ·  #FRAMEINGOA</text>
+    <text x="210" y="64" class="sans" font-size="25" font-weight="800" letter-spacing="-0.5" fill="{WHITE}">HHGoa-Builder-ID</text>
+    <text x="458" y="60" class="mono" font-size="10.5" fill="{GRAY}">Omkmakwana-SUPPORT / HHGoa-Builder-ID</text>
+    <text x="210" y="88" class="sans" font-size="14.2" fill="{SILVER}">Official Hacker House Goa 2026 X PFP Frame &amp; Builder ID generator with interactive themes &amp; Web Audio.</text>
+    {pills}
+
+    <!-- Right status pill -->
+    <rect x="978" y="54" width="182" height="42" rx="10" fill="#18181c" stroke="{BORDER_HI}" stroke-width="1"/>
+    <text x="1069" y="79" text-anchor="middle" class="mono" font-size="11" font-weight="600" letter-spacing="1" fill="{WHITE}">VIEW PROJECT  ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{BORDER}" stroke-width="1.2"/>
+</svg>
+"""
+
+
+def render_project_cards(data: dict[str, Any]) -> dict[str, str]:
+    stars = data["github"]["repo_stars"]
+    conduit_stars = stars.get("C.O.N.D.U.I.T", 1)
+    efi_stars = stars.get("Lenovo-LOQ-15IRX9-EFI", 4)
+
+    conduit_diag = f"""
+      <line x1="186" y1="86" x2="226" y2="86" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <line x1="362" y1="86" x2="402" y2="86" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <rect x="58" y="66" width="128" height="40" rx="7" fill="#141418" stroke="{BORDER}"/>
+      <text x="122" y="83" text-anchor="middle" class="mono" font-size="8.6" fill="{GRAY}">STAGE 01</text>
+      <text x="122" y="97" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{TEXT}">GATHER</text>
+
+      <rect x="226" y="66" width="136" height="40" rx="7" fill="#18181c" stroke="{SILVER}" stroke-opacity="0.45"/>
+      <text x="294" y="83" text-anchor="middle" class="mono" font-size="8.6" fill="{ASH}">STAGE 02</text>
+      <text x="294" y="97" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{WHITE}">PEER EVAL</text>
+
+      <rect x="402" y="66" width="128" height="40" rx="7" fill="#141418" stroke="{BORDER}"/>
+      <text x="466" y="83" text-anchor="middle" class="mono" font-size="8.6" fill="{GRAY}">STAGE 03</text>
+      <text x="466" y="97" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{TEXT}">SYNTHESIS</text>"""
+
+    efi_diag = f"""
+      <line x1="194" y1="86" x2="232" y2="86" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <line x1="356" y1="86" x2="394" y2="86" stroke="{ASH}" stroke-width="1.5" class="flow"/>
+      <rect x="58" y="66" width="136" height="40" rx="7" fill="#141418" stroke="{BORDER}"/>
+      <text x="126" y="83" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{TEXT}">i5-13450HX</text>
+      <text x="126" y="97" text-anchor="middle" class="mono" font-size="8.4" fill="{GRAY}">RTX 3050 · 16G</text>
+
+      <rect x="232" y="66" width="124" height="40" rx="7" fill="#18181c" stroke="{SILVER}" stroke-opacity="0.45"/>
+      <text x="294" y="83" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{WHITE}">OPENCORE</text>
+      <text x="294" y="97" text-anchor="middle" class="mono" font-size="8.4" fill="{ASH}">ACPI / KEXTS</text>
+
+      <rect x="394" y="66" width="136" height="40" rx="7" fill="#141418" stroke="{BORDER}"/>
+      <text x="462" y="83" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{TEXT}">macOS 15.8.3</text>
+      <text x="462" y="97" text-anchor="middle" class="mono" font-size="8.4" fill="{GRAY}">SEQUOIA</text>"""
+
+    return {
+        "project-helldive.svg": render_project_helldive(data),
+        "project-conduit.svg": render_project_half_card(
+            index_label="02  ·  AI ORCHESTRATION",
+            title="C.O.N.D.U.I.T",
+            repo_slug="Omkmakwana-SUPPORT / C.O.N.D.U.I.T",
+            star_badge=f"★ {conduit_stars}",
+            desc1="Cross-model orchestration bus letting multiple",
+            desc2="AI agents debate, peer-rank & synthesize answers.",
+            tags=["Python", "FastAPI", "React 19", "LLMs"],
+            diagram_svg=conduit_diag,
+        ),
+        "project-efi.svg": render_project_half_card(
+            index_label="03  ·  BARE-METAL EFI",
+            title="Lenovo-LOQ-15IRX9-EFI",
+            repo_slug="Omkmakwana-SUPPORT / Lenovo-LOQ-15IRX9-EFI",
+            star_badge=f"★ {efi_stars}",
+            desc1="Hardware-tuned OpenCore Hackintosh EFI booting",
+            desc2="macOS Sequoia 15.8.3 on Intel 13th Gen hardware.",
+            tags=["OpenCore", "ASL", "RTL8852BE", "15.8.3"],
+            diagram_svg=efi_diag,
+        ),
+        "project-hhgoa.svg": render_project_hhgoa(),
+    }
+
+
 def render_connect_button(label: str, icon_svg: str, width: int = 160) -> str:
     h = 44
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{esc(label)}">
@@ -732,6 +1009,7 @@ def main() -> None:
         "leetcode-streak.svg": render_leetcode_streak(data),
         "footer-wave.svg": render_footer_wave(),
     }
+    outputs.update(render_project_cards(data))
     outputs.update(render_connect_buttons())
 
     for fname, content in outputs.items():
