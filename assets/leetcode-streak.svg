@@ -102,11 +102,7 @@
       <rect x="56" y="1" width="11" height="11" rx="2" fill="#ffffff"/>
       <text x="74" y="10" class="mono" font-size="8.5" fill="#71717a">MORE</text>
     </g>
-<<<<<<< Updated upstream
-    <text x="132" y="396" class="mono" font-size="9" fill="#71717a">UPDATED: 2026-12-31 10:38 UTC  ·  SOURCE: leetcode.com/graphql</text>
-=======
-    <text x="132" y="396" class="mono" font-size="9" fill="#71717a">UPDATED: 2026-12-31 16:25 UTC  ·  SOURCE: leetcode.com/graphql</text>
->>>>>>> Stashed changes
+    <text x="132" y="396" class="mono" font-size="9" fill="#71717a">UPDATED: 2026-12-31 16:26 UTC  ·  SOURCE: leetcode.com/graphql</text>
   </g>
   <rect x="0.75" y="0.75" width="1198.5" height="410.5" rx="16" fill="none" stroke="#27272a" stroke-width="1.2"/>
 </svg>

@@ -1,9 +1,5 @@
 {
-<<<<<<< Updated upstream
-  "updated_utc": "2026-12-31 10:38 UTC",
-=======
-  "updated_utc": "2026-12-31 16:25 UTC",
->>>>>>> Stashed changes
+  "updated_utc": "2026-12-31 16:26 UTC",
   "leetcode": {
     "username": "Om_Makwana",
     "streak": 193,
@@ -221,12 +217,12 @@
       "C.O.N.D.U.I.T": 1,
       "Lenovo-LOQ-15IRX9-EFI": 4,
       "HHGoa-Builder-ID": 0,
-      "DAA-Assignment": 0,
-      "isitOmYESITIS": 0
+      "isitOmYESITIS": 0,
+      "DAA-Assignment": 0
     },
     "public_repos": 43,
     "followers": 8,
-    "contributions_total": 320,
+    "contributions_total": 321,
     "contributions_days": {
       "2025-12-28": 0,
       "2025-12-29": 0,
@@ -596,7 +592,7 @@
       "2026-12-28": 1,
       "2026-12-29": 5,
       "2026-12-30": 3,
-      "2026-12-31": 248
+      "2026-12-31": 249
     }
   }
 }
